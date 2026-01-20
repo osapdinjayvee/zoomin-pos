@@ -1,50 +1,63 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!--
+Sync Impact Report
+Version change: (none) → 1.0.0
+Modified principles: All placeholders replaced with concrete rules
+Added sections: Constraints & Standards, Development Workflow
+Removed sections: None
+Templates requiring updates:
+- .specify/templates/plan-template.md ✅ updated
+- .specify/templates/spec-template.md ✅ updated
+- .specify/templates/tasks-template.md ✅ updated
+- .specify/templates/commands/*.md ⚠ none found
+Follow-up TODOs:
+- TODO(RATIFICATION_DATE): original adoption date unknown
+-->
+
+# ZoomIn POS App Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### I. Offline-First
+Store must operate for days without internet. All core flows, including sales, inventory, and compliance, MUST function offline.
+Rationale: Ensures business continuity and compliance in unreliable network environments.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### II. Data Integrity & Auditability
+Financial records are append-only and tamper-evident. Immutable invoices, audit logs, and hash chains are required for compliance.
+Rationale: Protects against tampering and supports regulatory audits.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### III. Compliance-Oriented (NON-NEGOTIABLE)
+Receipt/invoice generation MUST be deterministic and auditable. All BIR requirements (see compliance checklist) are mandatory.
+Rationale: Legal and fiscal compliance is required for operation in the Philippines.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### IV. Test-Driven Development
+Features MUST be covered by tests before implementation. Definition of Done includes test coverage and user approval.
+Rationale: Prevents regressions and ensures reliability.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### V. Extensibility & Modularity
+Integrations (payments, e-commerce, accounting, loyalty) MUST be implemented as plugins. Modules are bounded contexts (see architecture).
+Rationale: Enables future growth and maintainability.
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Constraints & Standards
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
+- Security: Role-based access control, encryption of sensitive data, proper key management.
+- Performance: Fast cashier UX, optimized for keyboard and barcode scanning.
+- Technology: Vue 3, Vite, SQLite, Electron/Capacitor.
+- Compliance: BIR rules, audit logging, export/backup, permission model.
 
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
+## Development Workflow
 
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- Code review is required for all changes.
+- All features MUST pass Definition of Done (DoD): UI, domain logic, persistence, audit, tests, offline, permissions, export/backup.
+- Testing gates: All features MUST pass tests before merge.
+- Deployment approval is required for compliance features.
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+- This constitution supersedes all other practices.
+- Amendments require documentation, approval, and a migration plan.
+- All PRs/reviews MUST verify compliance with principles.
+- Versioning follows MAJOR.MINOR.PATCH (semantic versioning).
+- Compliance review is required at each release.
+- For runtime development guidance, refer to `.docs/06-bir-compliance-ph.md` and `.docs/12-testing-and-quality.md`.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-01-20
