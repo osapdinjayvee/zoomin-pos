@@ -1,16 +1,17 @@
 <!--
 Sync Impact Report
-Version change: (none) → 1.0.0
-Modified principles: All placeholders replaced with concrete rules
-Added sections: Constraints & Standards, Development Workflow
+Version change: 1.0.0 → 1.1.0
+Modified principles: None
+Added sections: Documentation Source constraint in Constraints & Standards
 Removed sections: None
 Templates requiring updates:
 - .specify/templates/plan-template.md ✅ updated
 - .specify/templates/spec-template.md ✅ updated
 - .specify/templates/tasks-template.md ✅ updated
-- .specify/templates/commands/*.md ⚠ none found
+- .claude/commands/*.md ⚠ should reference .docs directory
 Follow-up TODOs:
 - TODO(RATIFICATION_DATE): original adoption date unknown
+- Verify all .claude/commands/*.md files reference .docs directory appropriately
 -->
 
 # ZoomIn POS App Constitution
@@ -18,22 +19,27 @@ Follow-up TODOs:
 ## Core Principles
 
 ### I. Offline-First
+
 Store must operate for days without internet. All core flows, including sales, inventory, and compliance, MUST function offline.
 Rationale: Ensures business continuity and compliance in unreliable network environments.
 
 ### II. Data Integrity & Auditability
+
 Financial records are append-only and tamper-evident. Immutable invoices, audit logs, and hash chains are required for compliance.
 Rationale: Protects against tampering and supports regulatory audits.
 
 ### III. Compliance-Oriented (NON-NEGOTIABLE)
+
 Receipt/invoice generation MUST be deterministic and auditable. All BIR requirements (see compliance checklist) are mandatory.
 Rationale: Legal and fiscal compliance is required for operation in the Philippines.
 
 ### IV. Test-Driven Development
+
 Features MUST be covered by tests before implementation. Definition of Done includes test coverage and user approval.
 Rationale: Prevents regressions and ensures reliability.
 
 ### V. Extensibility & Modularity
+
 Integrations (payments, e-commerce, accounting, loyalty) MUST be implemented as plugins. Modules are bounded contexts (see architecture).
 Rationale: Enables future growth and maintainability.
 
@@ -43,6 +49,7 @@ Rationale: Enables future growth and maintainability.
 - Performance: Fast cashier UX, optimized for keyboard and barcode scanning.
 - Technology: Vue 3, Vite, SQLite, Electron/Capacitor.
 - Compliance: BIR rules, audit logging, export/backup, permission model.
+- Documentation Source: All commands, workflows, and implementations MUST reference `.docs` directory as the authoritative source for architecture, compliance, data models, and implementation guidance.
 
 ## Development Workflow
 
@@ -58,6 +65,7 @@ Rationale: Enables future growth and maintainability.
 - All PRs/reviews MUST verify compliance with principles.
 - Versioning follows MAJOR.MINOR.PATCH (semantic versioning).
 - Compliance review is required at each release.
+- All commands in `.claude/commands/` MUST reference documentation in `.docs` directory for context and implementation guidance.
 - For runtime development guidance, refer to `.docs/06-bir-compliance-ph.md` and `.docs/12-testing-and-quality.md`.
 
-**Version**: 1.0.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-01-20
+**Version**: 1.1.0 | **Ratified**: TODO(RATIFICATION_DATE): original adoption date unknown | **Last Amended**: 2026-01-20
