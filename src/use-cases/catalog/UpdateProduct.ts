@@ -9,6 +9,7 @@
 
 import { ProductRepository } from '@/infrastructure/repositories'
 import type { Product, UpdateProductInput } from '@/domain/models'
+import { AuditService } from '@/infrastructure/services/AuditService'
 
 export interface UpdateProductRequest {
   id: string
@@ -32,9 +33,11 @@ export interface UpdateProductResponse {
 
 export class UpdateProduct {
   private productRepository: ProductRepository
+  private auditService?: AuditService
 
-  constructor(productRepository: ProductRepository) {
+  constructor(productRepository: ProductRepository, auditService?: AuditService) {
     this.productRepository = productRepository
+    this.auditService = auditService
   }
 
   async execute(request: UpdateProductRequest): Promise<UpdateProductResponse> {
@@ -85,13 +88,24 @@ export class UpdateProduct {
       // Update product
       const product = await this.productRepository.update(request.id, input)
 
-      // TODO: Add audit logging (T038)
-      // await auditLogger.log({
-      //   event: 'PRODUCT_UPDATED',
-      //   entityType: 'product',
-      //   entityId: product.id,
-      //   data: input
-      // })
+      // Audit logging (T038)
+      if (this.auditService) {
+        await this.auditService.logEvent({
+          eventType: 'PRODUCT_UPDATED',
+          entityType: 'product',
+          entityId: product.id,
+          payload: {
+            before: {
+              sku: existingProduct.sku,
+              name: existingProduct.name,
+              price: existingProduct.price,
+              cost: existingProduct.cost,
+            },
+            after: input,
+            changes: Object.keys(input),
+          },
+        })
+      }
 
       return {
         success: true,

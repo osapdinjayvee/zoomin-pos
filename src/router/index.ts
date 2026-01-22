@@ -52,6 +52,12 @@ const router = createRouter({
       component: () => import('../views/Products/ProductEditView.vue'),
       meta: { requiresOnboarding: true, title: 'Edit Product' },
     },
+    {
+      path: '/categories',
+      name: 'categories',
+      component: () => import('../views/catalog/CategoriesView.vue'),
+      meta: { requiresOnboarding: true, title: 'Categories' },
+    },
   ],
 })
 

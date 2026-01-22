@@ -119,6 +119,22 @@ export class ProductRepository {
   }
 
   /**
+   * Count products in a category
+   */
+  countByCategory(categoryId: string, activeOnly: boolean = true): number {
+    const db = getDatabase()
+    const sql = activeOnly
+      ? 'SELECT COUNT(*) as count FROM products WHERE category_id = ? AND is_active = 1'
+      : 'SELECT COUNT(*) as count FROM products WHERE category_id = ?'
+
+    const result = db.exec(sql, [categoryId])
+
+    if (!result.length || !result[0].values.length) return 0
+
+    return result[0].values[0][0] as number
+  }
+
+  /**
    * Search products by name or SKU
    */
   search(storeId: string, query: string, activeOnly: boolean = true): Product[] {
@@ -276,6 +292,8 @@ export class ProductRepository {
       price: row[columns.indexOf('price')] as number,
       cost: row[columns.indexOf('cost')] as number,
       isActive: row[columns.indexOf('is_active')] === 1,
+      deactivatedAt: row[columns.indexOf('deactivated_at')] as string | undefined,
+      deactivationReason: row[columns.indexOf('deactivation_reason')] as string | undefined,
       createdAt: row[columns.indexOf('created_at')] as string,
       updatedAt: row[columns.indexOf('updated_at')] as string,
     }

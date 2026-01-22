@@ -11,3 +11,6 @@ export type { Device, DeviceType, CreateDeviceInput } from './Device'
 
 // Catalog models
 export * from './catalog'
+
+// Invoice models
+export * from './invoice'

@@ -58,135 +58,55 @@
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" class="w-96 max-h-[600px] overflow-y-auto p-4 space-y-4">
-              <!-- Categories Filter -->
-              <div class="space-y-2">
-                <label class="text-sm font-medium">Categories</label>
-                <Combobox
-                  v-model="selectedCategories"
-                  multiple
-                  :items="categories.map(c => ({ value: c.id, label: c.name }))"
-                >
-                  <ComboboxChips class="w-full">
-                    <ComboboxValue v-slot="{ values }">
-                      <ComboboxChip v-for="val in values" :key="val">
-                        {{ categories.find(c => c.id === val)?.name }}
-                      </ComboboxChip>
-                      <ComboboxChipsInput placeholder="Select categories..." />
-                    </ComboboxValue>
-                  </ComboboxChips>
-                  <ComboboxContent>
-                    <ComboboxEmpty>No categories found.</ComboboxEmpty>
-                    <ComboboxList>
-                      <ComboboxItem
-                        v-for="category in categories"
-                        :key="category.id"
-                        :value="category.id"
-                      >
-                        {{ category.name }}
-                      </ComboboxItem>
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              </div>
+              <!-- Categories Filter (T069) -->
+              <MultiSelectCombobox
+                v-model="selectedCategories"
+                :items="categoriesWithPath"
+                label="Categories"
+                placeholder="Select categories..."
+                value-key="id"
+                label-key="path"
+                empty-message="No categories found."
+              />
 
               <DropdownMenuSeparator />
 
               <!-- Brands Filter -->
-              <div class="space-y-2">
-                <label class="text-sm font-medium">Brands</label>
-                <Combobox
-                  v-model="selectedBrands"
-                  multiple
-                  :items="brands.map(b => ({ value: b.id, label: b.name }))"
-                >
-                  <ComboboxChips class="w-full">
-                    <ComboboxValue v-slot="{ values }">
-                      <ComboboxChip v-for="val in values" :key="val">
-                        {{ brands.find(b => b.id === val)?.name }}
-                      </ComboboxChip>
-                      <ComboboxChipsInput placeholder="Select brands..." />
-                    </ComboboxValue>
-                  </ComboboxChips>
-                  <ComboboxContent>
-                    <ComboboxEmpty>No brands found.</ComboboxEmpty>
-                    <ComboboxList>
-                      <ComboboxItem
-                        v-for="brand in brands"
-                        :key="brand.id"
-                        :value="brand.id"
-                      >
-                        {{ brand.name }}
-                      </ComboboxItem>
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              </div>
+              <MultiSelectCombobox
+                v-model="selectedBrands"
+                :items="brands"
+                label="Brands"
+                placeholder="Select brands..."
+                value-key="id"
+                label-key="name"
+                empty-message="No brands found."
+              />
 
               <DropdownMenuSeparator />
 
               <!-- Tax Classes Filter -->
-              <div class="space-y-2">
-                <label class="text-sm font-medium">Tax Classes</label>
-                <Combobox
-                  v-model="selectedTaxClasses"
-                  multiple
-                  :items="taxClasses.map(t => ({ value: t.id, label: t.displayName }))"
-                >
-                  <ComboboxChips class="w-full">
-                    <ComboboxValue v-slot="{ values }">
-                      <ComboboxChip v-for="val in values" :key="val">
-                        {{ taxClasses.find(t => t.id === val)?.displayName }}
-                      </ComboboxChip>
-                      <ComboboxChipsInput placeholder="Select tax classes..." />
-                    </ComboboxValue>
-                  </ComboboxChips>
-                  <ComboboxContent>
-                    <ComboboxEmpty>No tax classes found.</ComboboxEmpty>
-                    <ComboboxList>
-                      <ComboboxItem
-                        v-for="taxClass in taxClasses"
-                        :key="taxClass.id"
-                        :value="taxClass.id"
-                      >
-                        {{ taxClass.displayName }}
-                      </ComboboxItem>
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              </div>
+              <MultiSelectCombobox
+                v-model="selectedTaxClasses"
+                :items="taxClasses"
+                label="Tax Classes"
+                placeholder="Select tax classes..."
+                value-key="id"
+                label-key="displayName"
+                empty-message="No tax classes found."
+              />
 
               <DropdownMenuSeparator />
 
               <!-- Units Filter -->
-              <div class="space-y-2">
-                <label class="text-sm font-medium">Units</label>
-                <Combobox
-                  v-model="selectedUnits"
-                  multiple
-                  :items="units.map(u => ({ value: u, label: u }))"
-                >
-                  <ComboboxChips class="w-full">
-                    <ComboboxValue v-slot="{ values }">
-                      <ComboboxChip v-for="val in values" :key="val">
-                        {{ val }}
-                      </ComboboxChip>
-                      <ComboboxChipsInput placeholder="Select units..." />
-                    </ComboboxValue>
-                  </ComboboxChips>
-                  <ComboboxContent>
-                    <ComboboxEmpty>No units found.</ComboboxEmpty>
-                    <ComboboxList>
-                      <ComboboxItem
-                        v-for="unit in units"
-                        :key="unit"
-                        :value="unit"
-                      >
-                        {{ unit }}
-                      </ComboboxItem>
-                    </ComboboxList>
-                  </ComboboxContent>
-                </Combobox>
-              </div>
+              <MultiSelectCombobox
+                v-model="selectedUnits"
+                :items="unitsAsObjects"
+                label="Units"
+                placeholder="Select units..."
+                value-key="value"
+                label-key="label"
+                empty-message="No units found."
+              />
 
               <DropdownMenuSeparator />
 
@@ -296,18 +216,7 @@ import { Search, Filter } from 'lucide-vue-next'
 import { Input } from '@/components/ui/input'
 import { Button } from '@/components/ui/button'
 import { Badge } from '@/components/ui/badge'
-import {
-  Combobox,
-  ComboboxChip,
-  ComboboxChips,
-  ComboboxChipsInput,
-  ComboboxContent,
-  ComboboxEmpty,
-  ComboboxItem,
-  ComboboxList,
-  ComboboxValue,
-  useComboboxAnchor,
-} from '@/components/ui/combobox'
+import MultiSelectCombobox from '@/components/ui/MultiSelectCombobox.vue'
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -335,7 +244,7 @@ import {
   ArchiveRestore,
 } from 'lucide-vue-next'
 import type { ProductWithRelations, Category, Brand, TaxClass } from '@/domain/models'
-import { CategoryRepository, BrandRepository, TaxClassRepository } from '@/infrastructure/repositories'
+import { CategoryRepository, BrandRepository, TaxClassRepository, ProductRepository } from '@/infrastructure/repositories'
 
 interface ProductListTableProps {
   products: ProductWithRelations[]
@@ -372,8 +281,10 @@ const marginMax = ref<number | null>(null)
 const categoryRepository = new CategoryRepository()
 const brandRepository = new BrandRepository()
 const taxClassRepository = new TaxClassRepository()
+const productRepository = new ProductRepository()
 
 const categories = ref<Category[]>([])
+const categoriesWithPath = ref<Array<{ id: string; name: string; path: string }>>([])
 const brands = ref<Brand[]>([])
 const taxClasses = ref<TaxClass[]>([])
 
@@ -388,6 +299,14 @@ const units = computed(() => {
   return Array.from(uniqueUnits).sort()
 })
 
+// Convert units to objects for MultiSelectCombobox
+const unitsAsObjects = computed(() => {
+  return units.value.map(unit => ({
+    value: unit,
+    label: unit,
+  }))
+})
+
 onMounted(() => {
   loadFilterData()
 })
@@ -397,12 +316,38 @@ function loadFilterData() {
     categories.value = categoryRepository.findByStoreId(props.storeId)
     brands.value = brandRepository.findByStoreId(props.storeId)
     taxClasses.value = taxClassRepository.findByStoreId(props.storeId)
+
+    // Build category paths for better display (T065)
+    categoriesWithPath.value = categories.value.map((category) => {
+      const path = buildCategoryPath(category.id, categories.value)
+      return {
+        id: category.id,
+        name: category.name,
+        path: path.join(' > '),
+      }
+    })
   } catch (error) {
     console.error('Failed to load filter data:', error)
     categories.value = []
+    categoriesWithPath.value = []
     brands.value = []
     taxClasses.value = []
   }
+}
+
+function buildCategoryPath(categoryId: string, allCategories: Category[]): string[] {
+  const path: string[] = []
+  let currentId: string | undefined = categoryId
+
+  while (currentId) {
+    const category = allCategories.find((c) => c.id === currentId)
+    if (!category) break
+
+    path.unshift(category.name)
+    currentId = category.parentId
+  }
+
+  return path
 }
 
 // Calculate counts for tabs

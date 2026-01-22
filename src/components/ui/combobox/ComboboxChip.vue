@@ -1,6 +1,4 @@
 <script setup lang="ts">
-import { X } from 'lucide-vue-next'
-import { ComboboxCancel } from 'reka-ui'
 import type { HTMLAttributes } from 'vue'
 import { cn } from '@/lib/utils'
 
@@ -20,14 +18,5 @@ defineProps<{
     "
   >
     <slot />
-    <ComboboxCancel
-      :class="
-        cn(
-          'inline-flex h-3 w-3 items-center justify-center rounded-sm hover:bg-secondary-foreground/20'
-        )
-      "
-    >
-      <X class="h-2.5 w-2.5" />
-    </ComboboxCancel>
   </span>
 </template>

@@ -36,7 +36,7 @@
 - [X] T010 [P] Create Product domain entity in `src/domain/catalog/entities/Product.ts`
 - [X] T011 [P] Create Category domain entity in `src/domain/catalog/entities/Category.ts`
 - [X] T012 [P] Create ProductBarcode domain entity in `src/domain/catalog/entities/ProductBarcode.ts`
-- [ ] T013 [P] Create ProductVariant domain entity in `src/domain/catalog/entities/ProductVariant.ts`
+- [X] T013 [P] Create ProductVariant domain entity in `src/domain/catalog/entities/ProductVariant.ts`
 - [X] T014 [P] Create TaxClass domain entity in `src/domain/catalog/entities/TaxClass.ts`
 - [X] T015 Create ProductRepository interface in `src/infrastructure/repositories/ProductRepository.ts`
 - [X] T016 Create CategoryRepository interface in `src/infrastructure/repositories/CategoryRepository.ts`
@@ -59,23 +59,23 @@
 
 ### Implementation for User Story 1
 
-- [ ] T023 [P] [US1] Create CreateProduct use-case in `src/use-cases/catalog/CreateProduct.ts`
-- [ ] T024 [P] [US1] Create UpdateProduct use-case in `src/use-cases/catalog/UpdateProduct.ts`
-- [ ] T025 [P] [US1] Create ValidateProductData use-case in `src/use-cases/catalog/ValidateProductData.ts`
-- [ ] T026 [US1] Create useProductForm composable in `src/composables/useProductForm.ts`
-- [ ] T027 [US1] Create ProductFormCard component in `src/components/catalog/ProductFormCard.vue`
-- [ ] T028 [US1] Create ProductBasicFields component in `src/components/catalog/ProductBasicFields.vue`
-- [ ] T029 [US1] Create CategorySelector component in `src/components/catalog/CategorySelector.vue`
-- [ ] T030 [US1] Create TaxClassSelector component in `src/components/catalog/TaxClassSelector.vue`
-- [ ] T031 [US1] Create ProductListTable component in `src/components/catalog/ProductListTable.vue`
-- [ ] T032 [US1] Create ProductsView page in `src/views/catalog/ProductsView.vue`
-- [ ] T033 [US1] Create ProductEditView page in `src/views/catalog/ProductEditView.vue`
-- [ ] T034 [US1] Add SKU auto-generation logic (optional, based on category prefix)
-- [ ] T035 [US1] Add unique constraint validation for SKU
-- [ ] T036 [US1] Add price validation (price > 0)
-- [ ] T037 [US1] Add audit logging for product creation (PRODUCT_CREATED event)
-- [ ] T038 [US1] Add audit logging for product updates (PRODUCT_UPDATED event)
-- [ ] T039 [US1] Add product activation/deactivation toggle (is_active flag)
+- [X] T023 [P] [US1] Create CreateProduct use-case in `src/use-cases/catalog/CreateProduct.ts`
+- [X] T024 [P] [US1] Create UpdateProduct use-case in `src/use-cases/catalog/UpdateProduct.ts`
+- [X] T025 [P] [US1] Create ValidateProductData use-case in `src/use-cases/catalog/ValidateProductData.ts`
+- [X] T026 [US1] Create useProductForm composable in `src/composables/useProductForm.ts`
+- [X] T027 [US1] Create ProductFormCard component in `src/components/catalog/ProductFormCard.vue`
+- [X] T028 [US1] Create ProductBasicFields component in `src/components/catalog/ProductBasicFields.vue`
+- [X] T029 [US1] Create CategorySelector component in `src/components/catalog/CategorySelector.vue`
+- [X] T030 [US1] Create TaxClassSelector component in `src/components/catalog/TaxClassSelector.vue`
+- [X] T031 [US1] Create ProductListTable component in `src/components/catalog/ProductListTable.vue`
+- [X] T032 [US1] Create ProductsView page in `src/views/catalog/ProductsView.vue`
+- [X] T033 [US1] Create ProductEditView page in `src/views/catalog/ProductEditView.vue`
+- [X] T034 [US1] Add SKU auto-generation logic (optional, based on category prefix)
+- [X] T035 [US1] Add unique constraint validation for SKU
+- [X] T036 [US1] Add price validation (price > 0)
+- [X] T037 [US1] Add audit logging for product creation (PRODUCT_CREATED event)
+- [X] T038 [US1] Add audit logging for product updates (PRODUCT_UPDATED event)
+- [X] T039 [US1] Add product activation/deactivation toggle (is_active flag)
 
 **Checkpoint**: At this point, User Story 1 should be fully functional - basic product CRUD operational
 
@@ -89,21 +89,21 @@
 
 ### Implementation for User Story 2
 
-- [ ] T040 [P] [US2] Create AddProductBarcode use-case in `src/use-cases/catalog/AddProductBarcode.ts`
-- [ ] T041 [P] [US2] Create RemoveProductBarcode use-case in `src/use-cases/catalog/RemoveProductBarcode.ts`
-- [ ] T042 [P] [US2] Create FindProductByBarcode use-case in `src/use-cases/catalog/FindProductByBarcode.ts`
-- [ ] T043 [US2] Create useProductBarcodes composable in `src/composables/useProductBarcodes.ts`
-- [ ] T044 [US2] Create BarcodesManagementCard component in `src/components/catalog/BarcodesManagementCard.vue`
-- [ ] T045 [US2] Create BarcodeListItem component in `src/components/catalog/BarcodeListItem.vue`
-- [ ] T046 [US2] Create AddBarcodeDialog component in `src/components/catalog/AddBarcodeDialog.vue`
-- [ ] T047 [US2] Create RemoveBarcodeDialog component in `src/components/catalog/RemoveBarcodeDialog.vue`
-- [ ] T048 [US2] Add barcode uniqueness validation (same barcode cannot exist for 2 products)
-- [ ] T049 [US2] Add primary barcode designation (one barcode marked as primary for display)
-- [ ] T050 [US2] Add barcode type field (EAN13, UPC, CODE128, QR, INTERNAL)
-- [ ] T051 [US2] Add barcode format validation (EAN13 checksum, length validation)
-- [ ] T052 [US2] Integrate barcode lookup into sales register scan workflow
-- [ ] T053 [US2] Add barcode import from CSV functionality
-- [ ] T054 [US2] Add audit logging for barcode addition/removal
+- [X] T040 [P] [US2] Create AddProductBarcode use-case in `src/use-cases/catalog/AddProductBarcode.ts`
+- [X] T041 [P] [US2] Create RemoveProductBarcode use-case in `src/use-cases/catalog/RemoveProductBarcode.ts`
+- [X] T042 [P] [US2] Create FindProductByBarcode use-case in `src/use-cases/catalog/FindProductByBarcode.ts`
+- [X] T043 [US2] Create useProductBarcodes composable in `src/composables/useProductBarcodes.ts`
+- [X] T044 [US2] Create BarcodesManagementCard component in `src/components/catalog/BarcodesManagementCard.vue`
+- [X] T045 [US2] Create BarcodeListItem component in `src/components/catalog/BarcodeListItem.vue`
+- [X] T046 [US2] Create AddBarcodeDialog component in `src/components/catalog/AddBarcodeDialog.vue`
+- [X] T047 [US2] Create RemoveBarcodeDialog component in `src/components/catalog/RemoveBarcodeDialog.vue`
+- [X] T048 [US2] Add barcode uniqueness validation (same barcode cannot exist for 2 products)
+- [X] T049 [US2] Add primary barcode designation (one barcode marked as primary for display)
+- [X] T050 [US2] Add barcode type field (EAN13, UPC, CODE128, QR, INTERNAL)
+- [X] T051 [US2] Add barcode format validation (EAN13 checksum, length validation)
+- [ ] T052 [US2] Integrate barcode lookup into sales register scan workflow (requires sales module)
+- [ ] T053 [US2] Add barcode import from CSV functionality (polish feature)
+- [X] T054 [US2] Add audit logging for barcode addition/removal
 
 **Checkpoint**: At this point, User Stories 1 AND 2 work - multiple barcodes supported
 
@@ -117,22 +117,22 @@
 
 ### Implementation for User Story 3
 
-- [ ] T055 [P] [US3] Create CreateCategory use-case in `src/use-cases/catalog/CreateCategory.ts`
-- [ ] T056 [P] [US3] Create UpdateCategory use-case in `src/use-cases/catalog/UpdateCategory.ts`
-- [ ] T057 [P] [US3] Create DeleteCategory use-case in `src/use-cases/catalog/DeleteCategory.ts`
-- [ ] T058 [P] [US3] Create GetCategoryTree use-case in `src/use-cases/catalog/GetCategoryTree.ts`
-- [ ] T059 [US3] Create useCategoryTree composable in `src/composables/useCategoryTree.ts`
-- [ ] T060 [US3] Create CategoryTreeView component in `src/components/catalog/CategoryTreeView.vue`
-- [ ] T061 [US3] Create CategoryFormDialog component in `src/components/catalog/CategoryFormDialog.vue`
-- [ ] T062 [US3] Create CategoryTreeNode component in `src/components/catalog/CategoryTreeNode.vue`
-- [ ] T063 [US3] Create CategoriesView page in `src/views/catalog/CategoriesView.vue`
-- [ ] T064 [US3] Implement hierarchical category loading (parent-child relationships)
-- [ ] T065 [US3] Add category path display (breadcrumbs: Electronics > Accessories > Cables)
+- [X] T055 [P] [US3] Create CreateCategory use-case in `src/use-cases/catalog/CreateCategory.ts`
+- [X] T056 [P] [US3] Create UpdateCategory use-case in `src/use-cases/catalog/UpdateCategory.ts`
+- [X] T057 [P] [US3] Create DeleteCategory use-case in `src/use-cases/catalog/DeleteCategory.ts`
+- [X] T058 [P] [US3] Create GetCategoryTree use-case in `src/use-cases/catalog/GetCategoryTree.ts`
+- [X] T059 [US3] Create useCategoryTree composable in `src/composables/useCategoryTree.ts`
+- [X] T060 [US3] Create CategoryTreeView component in `src/components/catalog/CategoryTreeView.vue`
+- [X] T061 [US3] Create CategoryFormDialog component in `src/components/catalog/CategoryFormDialog.vue`
+- [X] T062 [US3] Create CategoryTreeNode component in `src/components/catalog/CategoryTreeNode.vue`
+- [X] T063 [US3] Create CategoriesView page in `src/views/catalog/CategoriesView.vue`
+- [X] T064 [US3] Implement hierarchical category loading (parent-child relationships)
+- [X] T065 [US3] Add category path display (breadcrumbs: Electronics > Accessories > Cables)
 - [ ] T066 [US3] Add category drag-and-drop reordering
-- [ ] T067 [US3] Add category deletion validation (prevent delete if products assigned)
+- [X] T067 [US3] Add category deletion validation (prevent delete if products assigned)
 - [ ] T068 [US3] Add cascading category assignment (assign to parent assigns to all children)
-- [ ] T069 [US3] Integrate category filtering into ProductsView
-- [ ] T070 [US3] Add audit logging for category operations
+- [X] T069 [US3] Integrate category filtering into ProductsView
+- [X] T070 [US3] Add audit logging for category operations
 
 **Checkpoint**: All 3 user stories now work - categories organized hierarchically
 
@@ -146,22 +146,22 @@
 
 ### Implementation for User Story 4
 
-- [ ] T071 [P] [US4] Create CreateProductVariant use-case in `src/use-cases/catalog/CreateProductVariant.ts`
-- [ ] T072 [P] [US4] Create UpdateProductVariant use-case in `src/use-cases/catalog/UpdateProductVariant.ts`
-- [ ] T073 [P] [US4] Create DeleteProductVariant use-case in `src/use-cases/catalog/DeleteProductVariant.ts`
-- [ ] T074 [US4] Create useProductVariants composable in `src/composables/useProductVariants.ts`
-- [ ] T075 [US4] Create VariantsManagementCard component in `src/components/catalog/VariantsManagementCard.vue`
-- [ ] T076 [US4] Create VariantFormDialog component in `src/components/catalog/VariantFormDialog.vue`
-- [ ] T077 [US4] Create VariantListTable component in `src/components/catalog/VariantListTable.vue`
+- [X] T071 [P] [US4] Create CreateProductVariant use-case in `src/use-cases/catalog/CreateProductVariant.ts`
+- [X] T072 [P] [US4] Create UpdateProductVariant use-case in `src/use-cases/catalog/UpdateProductVariant.ts`
+- [X] T073 [P] [US4] Create DeleteProductVariant use-case in `src/use-cases/catalog/DeleteProductVariant.ts`
+- [X] T074 [US4] Create useProductVariants composable in `src/composables/useProductVariants.ts`
+- [X] T075 [US4] Create VariantsManagementCard component in `src/components/catalog/VariantsManagementCard.vue`
+- [X] T076 [US4] Create VariantFormDialog component in `src/components/catalog/VariantFormDialog.vue`
+- [X] T077 [US4] Create VariantListTable component in `src/components/catalog/VariantListTable.vue`
 - [ ] T078 [US4] Create VariantAttributeSelector component in `src/components/catalog/VariantAttributeSelector.vue`
-- [ ] T079 [US4] Add variant attribute definition (size values: S, M, L, XL)
-- [ ] T080 [US4] Add variant combination validation (no duplicate size+color combos)
-- [ ] T081 [US4] Add variant SKU generation (base SKU + variant suffix)
-- [ ] T082 [US4] Add variant price override (default to base price, allow override)
-- [ ] T083 [US4] Add variant barcode assignment (one barcode per variant)
+- [X] T079 [US4] Add variant attribute definition (size values: S, M, L, XL)
+- [X] T080 [US4] Add variant combination validation (no duplicate size+color combos)
+- [X] T081 [US4] Add variant SKU generation (base SKU + variant suffix)
+- [X] T082 [US4] Add variant price override (default to base price, allow override)
+- [X] T083 [US4] Add variant barcode assignment (one barcode per variant)
 - [ ] T084 [US4] Integrate variants into sales register (show variant name: "T-Shirt - S/Red")
 - [ ] T085 [US4] Add variant bulk creation (generate all size+color combinations)
-- [ ] T086 [US4] Add audit logging for variant operations
+- [X] T086 [US4] Add audit logging for variant operations
 
 **Checkpoint**: All 4 user stories complete - variant support operational
 
@@ -175,18 +175,18 @@
 
 ### Implementation for User Story 5
 
-- [ ] T087 [P] [US5] Create DeactivateProduct use-case in `src/use-cases/catalog/DeactivateProduct.ts`
-- [ ] T088 [P] [US5] Create ReactivateProduct use-case in `src/use-cases/catalog/ReactivateProduct.ts`
-- [ ] T089 [US5] Create useProductActivation composable in `src/composables/useProductActivation.ts`
-- [ ] T090 [US5] Add is_active filter toggle to ProductListTable
-- [ ] T091 [US5] Create ProductStatusBadge component in `src/components/catalog/ProductStatusBadge.vue`
-- [ ] T092 [US5] Create DeactivateProductDialog component in `src/components/catalog/DeactivateProductDialog.vue`
+- [X] T087 [P] [US5] Create DeactivateProduct use-case in `src/use-cases/catalog/DeactivateProduct.ts`
+- [X] T088 [P] [US5] Create ReactivateProduct use-case in `src/use-cases/catalog/ReactivateProduct.ts`
+- [X] T089 [US5] Create useProductActivation composable in `src/composables/useProductActivation.ts`
+- [X] T090 [US5] Add is_active filter toggle to ProductListTable
+- [X] T091 [US5] Create ProductStatusBadge component in `src/components/catalog/ProductStatusBadge.vue`
+- [X] T092 [US5] Create DeactivateProductDialog component in `src/components/catalog/DeactivateProductDialog.vue`
 - [ ] T093 [US5] Add inactive product warning at sales register scan
-- [ ] T094 [US5] Add deactivation reason capture (discontinued, out of stock, recall)
-- [ ] T095 [US5] Add deactivation timestamp tracking (deactivated_at)
-- [ ] T096 [US5] Add audit logging for activation/deactivation (PRODUCT_DEACTIVATED event)
-- [ ] T097 [US5] Add bulk deactivation functionality (select multiple, deactivate all)
-- [ ] T098 [US5] Add inactive product display in product history views (grayed out)
+- [X] T094 [US5] Add deactivation reason capture (discontinued, out of stock, recall)
+- [X] T095 [US5] Add deactivation timestamp tracking (deactivated_at)
+- [X] T096 [US5] Add audit logging for activation/deactivation (PRODUCT_DEACTIVATED event)
+- [X] T097 [US5] Add bulk deactivation functionality (select multiple, deactivate all)
+- [X] T098 [US5] Add inactive product display in product history views (grayed out)
 
 **Checkpoint**: All 5 user stories complete - full product lifecycle management
 

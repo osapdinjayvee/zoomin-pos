@@ -7,7 +7,7 @@
  * @module composables
  */
 
-import { ref, computed, type Ref } from 'vue'
+import { ref, computed, watch, type Ref } from 'vue'
 import type { Product, CreateProductInput } from '@/domain/models'
 import {
   ProductRepository,
@@ -112,6 +112,29 @@ export function useProductForm(options: UseProductFormOptions) {
 
   const isValid = computed(() => validationErrors.value.length === 0)
   const hasWarnings = computed(() => validationWarnings.value.length > 0)
+
+  // Watchers to clear field-specific validation errors when fields are updated
+  watch(() => formData.value.sku, () => {
+    validationErrors.value = validationErrors.value.filter(e => e.field !== 'sku')
+  })
+
+  watch(() => formData.value.name, () => {
+    validationErrors.value = validationErrors.value.filter(e => e.field !== 'name')
+  })
+
+  watch(() => formData.value.price, () => {
+    validationErrors.value = validationErrors.value.filter(e => e.field !== 'price')
+    validationWarnings.value = validationWarnings.value.filter(w => w.field !== 'price')
+  })
+
+  watch(() => formData.value.cost, () => {
+    validationErrors.value = validationErrors.value.filter(e => e.field !== 'cost')
+    validationWarnings.value = validationWarnings.value.filter(w => w.field !== 'price')
+  })
+
+  watch(() => formData.value.taxClassId, () => {
+    validationErrors.value = validationErrors.value.filter(e => e.field !== 'taxClassId')
+  })
 
   /**
    * Load product for editing

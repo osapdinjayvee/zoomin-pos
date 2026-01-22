@@ -20,6 +20,8 @@ export interface Product {
   price: number // Selling price in centavos (₱100.50 = 10050)
   cost: number // Purchase cost in centavos
   isActive: boolean // true=active, false=deactivated
+  deactivatedAt?: string // ISO8601 timestamp when deactivated (T095)
+  deactivationReason?: string // Reason: discontinued, out_of_stock, recall, other (T094)
   createdAt: string // ISO8601
   updatedAt: string // ISO8601
 }

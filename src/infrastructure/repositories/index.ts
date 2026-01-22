@@ -13,5 +13,11 @@ export { DeviceRepository } from './DeviceRepository'
 export { ProductRepository } from './ProductRepository'
 export { CategoryRepository } from './CategoryRepository'
 export { ProductBarcodeRepository } from './ProductBarcodeRepository'
+export { ProductVariantRepository } from './ProductVariantRepository'
 export { TaxClassRepository } from './TaxClassRepository'
 export { BrandRepository } from './BrandRepository'
+
+// Invoice repositories
+export { InvoiceRepository } from './InvoiceRepository'
+export { InvoiceSeriesRepository } from './InvoiceSeriesRepository'
+export { FiscalProfileRepository } from './FiscalProfileRepository'

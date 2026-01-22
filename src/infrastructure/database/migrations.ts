@@ -9,14 +9,15 @@
 
 import { getDatabase, saveDatabase } from './connection'
 import coreSchemaSQL from './schema/000-core.sql?raw'
+import birInvoicesSQL from './schema/001-bir-invoices.sql?raw'
 import productCatalogSQL from './schema/003-product-catalog.sql?raw'
 // import pricingSQL from './schema/013-pricing.sql?raw' // TODO: Enable after customers/sales tables exist
 
 /**
  * Run all pending database migrations
  *
- * Migrations are applied in numerical order (000, 001, 002, etc.)
- * Currently implemented: 000-core, 003-product-catalog
+ * Migrations are applied in numerical order (000, 001, 003, etc.)
+ * Currently implemented: 000-core, 001-bir-invoices, 003-product-catalog
  *
  * Note: 013-pricing is disabled until dependent tables (customers, sale_lines, users) are created
  */
@@ -29,6 +30,9 @@ export async function runMigrations(): Promise<void> {
     // Execute schemas in order
     console.log('[DB] Running migration 000-core...')
     db.run(coreSchemaSQL)
+
+    console.log('[DB] Running migration 001-bir-invoices...')
+    db.run(birInvoicesSQL)
 
     console.log('[DB] Running migration 003-product-catalog...')
     db.run(productCatalogSQL)

@@ -9,6 +9,7 @@
 
 import { ProductRepository } from '@/infrastructure/repositories'
 import type { Product, CreateProductInput } from '@/domain/models'
+import { AuditService } from '@/infrastructure/services/AuditService'
 
 export interface CreateProductRequest {
   storeId: string
@@ -32,9 +33,11 @@ export interface CreateProductResponse {
 
 export class CreateProduct {
   private productRepository: ProductRepository
+  private auditService?: AuditService
 
-  constructor(productRepository: ProductRepository) {
+  constructor(productRepository: ProductRepository, auditService?: AuditService) {
     this.productRepository = productRepository
+    this.auditService = auditService
   }
 
   async execute(request: CreateProductRequest): Promise<CreateProductResponse> {
@@ -74,13 +77,23 @@ export class CreateProduct {
 
       const product = await this.productRepository.create(input)
 
-      // TODO: Add audit logging (T037)
-      // await auditLogger.log({
-      //   event: 'PRODUCT_CREATED',
-      //   entityType: 'product',
-      //   entityId: product.id,
-      //   data: { sku: product.sku, name: product.name }
-      // })
+      // Audit logging (T037)
+      if (this.auditService) {
+        await this.auditService.logEvent({
+          eventType: 'PRODUCT_CREATED',
+          entityType: 'product',
+          entityId: product.id,
+          payload: {
+            sku: product.sku,
+            name: product.name,
+            price: product.price,
+            cost: product.cost,
+            taxClassId: product.taxClassId,
+            categoryId: product.categoryId,
+            brandId: product.brandId,
+          },
+        })
+      }
 
       return {
         success: true,

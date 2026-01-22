@@ -9,5 +9,6 @@
 export * from './Product'
 export * from './Category'
 export * from './ProductBarcode'
+export * from './ProductVariant'
 export * from './TaxClass'
 export * from './Brand'

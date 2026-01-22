@@ -1,5 +1,5 @@
 <template>
-  <div class="container mx-auto py-6 px-4 space-y-2">
+  <div class="container mx-auto py-6 px-4 space-y-2 h-[90vh]">
     <!-- Page Header -->
     <div class="flex flex-col gap-2">
       <div class="flex items-center justify-between">

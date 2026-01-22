@@ -91,6 +91,8 @@ CREATE TABLE IF NOT EXISTS products (
   price INTEGER NOT NULL,                    -- Current selling price in centavos
   cost INTEGER NOT NULL DEFAULT 0,           -- Purchase cost in centavos
   is_active INTEGER NOT NULL DEFAULT 1,      -- 0=inactive, 1=active
+  deactivated_at TEXT,                       -- ISO8601 timestamp when deactivated (NULL when active) - T095
+  deactivation_reason TEXT,                  -- Reason: discontinued, out_of_stock, recall, other - T094
   created_at TEXT NOT NULL,                  -- ISO8601 timestamp
   updated_at TEXT NOT NULL,                  -- ISO8601 timestamp
   UNIQUE(store_id, sku),                     -- SKU unique per store
@@ -128,6 +130,38 @@ CREATE TABLE IF NOT EXISTS product_barcodes (
 CREATE INDEX IF NOT EXISTS idx_product_barcodes_product_id ON product_barcodes(product_id);
 CREATE INDEX IF NOT EXISTS idx_product_barcodes_barcode ON product_barcodes(barcode);  -- Critical for fast lookup
 CREATE INDEX IF NOT EXISTS idx_product_barcodes_primary ON product_barcodes(product_id, is_primary);
+
+-- ----------------------------------------------------------------------------
+-- PRODUCT_VARIANTS TABLE
+-- ----------------------------------------------------------------------------
+-- Product variants for size, color, packaging variations.
+-- Variants share base product data but have unique SKU, price, and barcode.
+-- Examples: T-Shirt Small/Red, Coca-Cola 500ml, Phone 128GB
+--
+CREATE TABLE IF NOT EXISTS product_variants (
+  id TEXT PRIMARY KEY,                       -- UUID
+  product_id TEXT NOT NULL REFERENCES products(id) ON DELETE CASCADE,
+  sku TEXT NOT NULL,                         -- Variant SKU (e.g., TSHIRT-S-RED)
+  name TEXT NOT NULL,                        -- Variant display name (e.g., "Small / Red")
+  attributes TEXT NOT NULL DEFAULT '{}',     -- JSON attributes: {"size":"S","color":"Red"}
+  price INTEGER,                             -- Override price in centavos (NULL = use parent)
+  cost INTEGER,                              -- Override cost in centavos (NULL = use parent)
+  barcode TEXT,                              -- Variant-specific barcode
+  track_inventory INTEGER NOT NULL DEFAULT 0, -- 1=track separately, 0=use parent
+  is_active INTEGER NOT NULL DEFAULT 1,      -- 0=inactive, 1=active
+  created_at TEXT NOT NULL,                  -- ISO8601 timestamp
+  updated_at TEXT NOT NULL,                  -- ISO8601 timestamp
+  UNIQUE(product_id, sku),                   -- SKU unique per product
+  CHECK (price IS NULL OR price >= 0),       -- Price must be non-negative if set
+  CHECK (cost IS NULL OR cost >= 0),         -- Cost must be non-negative if set
+  CHECK (track_inventory IN (0, 1)),         -- Boolean constraint
+  CHECK (is_active IN (0, 1))                -- Boolean constraint
+);
+
+CREATE INDEX IF NOT EXISTS idx_product_variants_product_id ON product_variants(product_id);
+CREATE INDEX IF NOT EXISTS idx_product_variants_sku ON product_variants(sku);
+CREATE INDEX IF NOT EXISTS idx_product_variants_barcode ON product_variants(barcode);
+CREATE INDEX IF NOT EXISTS idx_product_variants_is_active ON product_variants(is_active);
 
 -- ----------------------------------------------------------------------------
 -- SEED DEFAULT TAX CLASSES

@@ -163,6 +163,25 @@ export class ProductBarcodeRepository {
   }
 
   /**
+   * Search barcodes by partial match (for autocomplete)
+   */
+  searchBarcodes(query: string, limit: number = 10): ProductBarcode[] {
+    const db = getDatabase()
+    const result = db.exec(
+      'SELECT * FROM product_barcodes WHERE barcode LIKE ? LIMIT ?',
+      [`%${query}%`, limit]
+    )
+
+    if (!result.length) return []
+
+    const barcodes: ProductBarcode[] = []
+    for (let i = 0; i < result[0].values.length; i++) {
+      barcodes.push(this.mapRowToBarcode(result[0], i))
+    }
+    return barcodes
+  }
+
+  /**
    * Map database row to ProductBarcode entity
    */
   private mapRowToBarcode(result: any, index: number): ProductBarcode {
